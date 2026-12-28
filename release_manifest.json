@@ -2,13 +2,13 @@
   "game": "지휘봉의 행방 (采配のゆくえ)",
   "platform": "Nintendo DS",
   "game_code": "CI8J",
-  "version": "1.0.0",
-  "tag": "v1.0.0",
+  "version": "1.0.1",
+  "tag": "v1.0.1",
   "repository": "snake759494/saihai-no-yukue-nds-korean-patch",
   "release_asset": {
     "name": "Saihai_no_Yukue_KR.xdelta",
-    "bytes": 4494372,
-    "sha256": "ca160d0e0095def4b52b142683bcd2d32bd98d42f41d8c361602d1fd1e086fb7"
+    "bytes": 4556105,
+    "sha256": "958f2c4da4500a09432fe0c6d72fec4771bb573d68705e1694c344e8444be72f"
   },
   "source": {
     "name": "Saihai no Yukue (Japan).nds",
@@ -17,8 +17,8 @@
   },
   "output": {
     "name": "Saihai no Yukue (Korean).nds",
-    "bytes": 63049320,
-    "sha256": "a3f7911ec03deef6dfa6b8fbf96b443cd744ab330c8a44524115b6a8f2d7eb0a"
+    "bytes": 63051368,
+    "sha256": "b07202dd481d843d14b1495601fb64d25ed46f9d8bb2ace79b968a5a63ae3ef4"
   },
   "xdelta_options": [
     "-0",
@@ -26,6 +26,6 @@
     "none"
   ],
   "reconstruction_matches": true,
-  "unique_units": 18629,
+  "unique_units": 18809,
   "runtime_full_playthrough": false
 }

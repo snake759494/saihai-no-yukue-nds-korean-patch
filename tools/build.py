@@ -3,7 +3,7 @@ import sys, json, struct, re, glob
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import ndspy.rom, ndspy.codeCompression as cc
-import ld, scr, units, auxfmt, font, asm, gfx_all
+import ld, scr2, units, auxfmt, font, asm, gfx_all
 W = Path(__file__).resolve().parent.parent
 ROM_IN = W.parent / 'Saihai no Yukue (Japan).nds'
 ROM_OUT = W.parent / 'Saihai no Yukue (Korean).nds'
@@ -78,15 +78,22 @@ for c, i in cmap.items():
 for y in range(14):
     for x in range(14): font.setpx(fnt, x, y, 0)
 F[0] = bytes(fnt)
-# 스크립트
+# 스크립트 (scr2: 레코드 종류를 형식으로 확정. 문자열 밖의 바이트는 절대 바꾸지 않는다)
+MSG = {5, 6, 8}
 for i in range(712, 735):
-    h, it = scr.parse(F[i])
+    h, it = scr2.parse(F[i])
+    assert sum(k == 'cmd' for k, _ in it) == struct.unpack_from('<H', F[i], 2)[0], i   # 헤더의 명령 수와 일치해야 함
     for n, (k, x) in enumerate(it):
-        if k != 'R': continue
-        s = units.text_start(x)
-        if s is None: continue
-        it[n] = (k, units.join(x, s, [tr(p) for p in units.split(x, s)]))
-    F[i] = scr.build(h, it)
+        if k == 'H': continue
+        a, b = struct.unpack_from('<HH', x, 2)
+        if k == 'cmd' and b not in MSG: continue
+        s0 = scr2.START[k]
+        ps = scr2.strs(bytes(x[s0:]), {'cmd': 1, 'choice': b, 'talk': a}[k])
+        body = b''.join(tr(p) + b'\0' for p in ps)
+        if len(body) % 2: body += b'\0'
+        new = bytearray(x[:s0]) + body
+        struct.pack_into('<H', new, 0, len(new)); it[n] = (k, new)
+    F[i] = scr2.build(h, it)
 r, tail = auxfmt.p711(F[711])
 for n, x in enumerate(r):
     ps = [tr(p) for p in bytes(x[8:]).rstrip(b'\0').split(b'\0')]

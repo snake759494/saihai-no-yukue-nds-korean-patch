@@ -16,8 +16,4 @@ fonts/
 states/
 shots/
 cmap.json
-trans/ja_all.txt
-trans/script_rows.json
-trans/batch_*
-trans/arc_ja.json
-trans/arm9_sjis*
+translation/src/
